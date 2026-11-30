@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "report_status": "EXTERNAL_CHANGE_AND_FIELD_READ_BLOCKED",
+  "external_radar": {
+    "status": "IMPORTANT_CHANGE_CONDITIONAL",
+    "changes": [
+      {
+        "project": "Home Assistant Core",
+        "version": "2026.12.0b3",
+        "released_kst": "2026-11-30 21:19",
+        "summary": "MCP OAuth2에 PKCE 및 resource indicator 지원 추가. 대기하지 않는 스크립트 실행의 오류 처리 개선.",
+        "why": "외부 MCP 인증 경계와 비동기 설비 작업 오류 관측 설계에 참고할 가치.",
+        "application": "향후 JARVIS 설비 연동용 MCP 인증 클라이언트 및 비동기 실행기.",
+        "risk": "베타이며 현행 JARVIS 사용 여부 미확인. ChatGPT 자동 깨우기 또는 Codex 연속 실행을 제공한다는 증거가 아님. 운영 도입 보류.",
+        "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b3"
+      }
+    ]
+  },
+  "fields": {
+    "PARENT_GOAL": "JARVIS가 실제 서버 에이전트에 업무를 위임하고 결과를 받아 사용자 재입력 없이 후속 업무를 수행. 기존 목표와 제품 PR의 설명이 부합하며 실제 운영 성취는 미검증.",
+    "CURRENT_WORK": "완료 이벤트 기반 실제 Codex 연속 업무 인수 검증.",
+    "BLOCKER": "운영 E2E 증거 부족; 이번 현장 읽기는 사용자 승인 요구로 차단. 실제 기술 장애 원인은 UNVERIFIED.",
+    "WHY_WE_CAME_HERE": "단순 지시 기록·모의 응답에서 실제 지속 협업으로 복귀하기 위해.",
+    "YESTERDAY_RESULT": "11월 29일 KST 보고서 없음(원격 폴더 60개 항목 확인). 11월 30일 오전 MD/JSON 재조회 성공; 오전 기록은 191 읽기 성공 및 과거 시험 결과를 보고했으나 운영 E2E 미검증.",
+    "PASS_GATE": "UNVERIFIED / EVIDENCE_MISSING — 사용자 재입력 없는 완료 이벤트 기반 후속 업무 인수 및 결과 기록의 연결 증거 필요.",
+    "PASS_EVIDENCE": "제품 기본 브랜치 최근 커밋 11월 22일, 에이전트 관리 PR 11월 23일 갱신·미병합·draft 직접 확인. PR 설명은 모의 시험과 실제 어댑터 미완료를 구분. 오전 보관 기록 재조회 성공; 현장 최신 시험 원본 미확보.",
+    "CURRENT_STATUS": "GitHub 읽기 PASS; 현장 조회 9/9 BLOCKED(승인 필요), 운영 실행 미수행. 오전 현장 상태를 이번 PASS로 승격하지 않음.",
+    "RETURN_TO": "JARVIS–Codex 실제 연속 업무 인수 시험.",
+    "STOP_DOING": "현재 게이트와 무관한 언어·DB·엔진 확장을 선행조건으로 추가하거나 과거 장애를 현재 원인으로 단정하는 일.",
+    "NEW_BRANCH_RISK": "FreeLang/FX/AFJ/AFL-DB/AI OS/Memory/Workspace 및 기타 에이전트 최신 작업의 직접 관계는 UNVERIFIED. 외부 베타 기능 도입은 현재 게이트와 분리.",
+    "TODAY_ONE_JOB": "첫 Codex 업무 완료 이벤트로 사용자 재입력 없이 후속 업무가 자동 인수되어 결과가 기록되는 운영 E2E 증거 한 건 확보."
+  },
+  "evidence": {
+    "field_access": "BLOCKED",
+    "read_attempts": 9,
+    "read_success": 0,
+    "reason": "interactive approval required",
+    "prior_archive": {
+      "date": "2026-11-30",
+      "md": "READ_OK",
+      "json": "READ_OK",
+      "scope": "historical only"
+    },
+    "yesterday_archive": "NOT_FOUND_IN_DIRECTORY",
+    "product_remote": {
+      "default_branch_latest_commit_date": "2026-11-22",
+      "pr_updated_date": "2026-11-23",
+      "pr_state": "open",
+      "merged": false,
+      "draft": true,
+      "pr_claims": "mock integration; actual adapter and auto-resume not implemented in PR description"
+    },
+    "operational_e2e": "EVIDENCE_MISSING",
+    "production_changes": false
+  },
+  "scope": "11월 30일 오전 기록 이후 야간 확인. 공식 릴리스 페이지 9곳의 최신 항목 및 관련 문서·권고 목록 부분 확인. Home Assistant 베타 외 신규 중요 변화는 확인 범위에서 미발견; OpenAI 변경 이력의 11월 30일 항목은 확인되지 않음. 전수 보안 검증 및 설치 버전 검증 아님.",
+  "sources": [
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/home-assistant/core/releases/tag/2026.12.0b3",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/openai/openai-agents-js/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/servers/releases",
+    "https://github.com/modelcontextprotocol/modelcontextprotocol/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://docs.livekit.io/agents/multimodality/audio/wakeword/",
+    "https://github.com/modelcontextprotocol/servers/security/advisories",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-11-30.md",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-11-30.json"
+  ]
+}
