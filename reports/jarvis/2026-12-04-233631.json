@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-04",
+  "window": "2026-12-04 기존 보고 이후 추가 확인 (공식 발표 12월 3~4일)",
+  "status": "EXTERNAL_CHANGE",
+  "return_signal": "NO_CHANGE",
+  "radar": [
+    {
+      "name": "OpenAI Agents SDK Python v1.0.0-alpha.4",
+      "date": "2026-12-04 (공식 릴리스)",
+      "change": "Codex 기반 실행기에 MCP 연결, 에이전트의 도구화, 승인된 A2A 엔드포인트와 추가 입력이 필요한 업무의 재개, Redis 체크포인트, JSON Schema 결과 검증 및 오프라인 시험 지원.",
+      "why": "업무 위임·결과 규격·복구·검수를 하나의 실행 구조로 연결하는 참고 사례.",
+      "location": "JARVIS Orchestrator / Worker / Agent Memory의 계약 및 복구 설계.",
+      "risk": "알파이며 GitHub wheel 배포. 사용자 지시가 기본 Codex 프롬프트를 대체하는 변경에 주의(추가 모드는 instructions_mode=codex). 공유 SQLite 사용 Worker의 동시 업그레이드 요구. 현재 ChatGPT 자동 기동을 보장하지 않음. 운영 교체 보류.",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4"
+    },
+    {
+      "name": "OpenAI API Health alerts",
+      "date": "2026-12-03 (공식 변경 기록)",
+      "change": "API 오류율·호출 한도 접근·캐시 효율·서비스 티어 전환을 감시하고 조건 충족/해소를 이메일 또는 자격 충족 시 웹훅으로 전달.",
+      "why": "장애 발생/복구 이벤트 기반 운영 감시의 참고 구조.",
+      "location": "JARVIS API 모니터링 / 장애 큐.",
+      "risk": "웹훅 자격과 관리자 API 키가 필요하며 계정 자격은 미확인. 서명 검증·중복 제거 필요. 오류율 경보는 최소 100건의 요청이 필요하고 전달 시간 보장 없음. 개별 Codex 작업 완료 이벤트가 아님.",
+      "url": "https://developers.openai.com/api/docs/guides/health-alerts"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "대화 종료 후에도 JARVIS가 서버 에이전트와 실제 업무를 지속하고 결과를 보고하는 구조. 서버 내부 연쇄 실행과 외부 GPT 자동 기동은 별도 게이트.",
+    "CURRENT_WORK": "JARVIS→Codex 실제 단일 업무 위임·종료·결과 회수 검증.",
+    "BLOCKER": "실제 업무 위임 성공 및 결과 회수 증거 부족. 시작 시점 대비 디스크 소스 변경 1건; 로드된 소스 미검증. 원인 확정 아님.",
+    "WHY_WE_CAME_HERE": "자동 연쇄 실행에 앞서 실제 단일 업무 성공을 입증하기 위해.",
+    "YESTERDAY_RESULT": "12월 3일 표준 MD 경로 404, 접미사 여부 미확인. 12월 4일 기존 보고서에는 신규 작업 5건, Runner active 3건 및 격리 시험 진전 기록. 이번 실행에서 해당 시험을 재실행하지 않음.",
+    "PASS_GATE": "UNVERIFIED / EVIDENCE_MISSING — 실제 JARVIS→Codex 업무 위임·성공 종료·결과 회수 E2E 필요.",
+    "PASS_EVIDENCE": "이번 직접 조회: Codex ready/authenticated, Runner health ok, 등록 6/6, 도구 41개, 작업 78개, 활성 실행 0개, 12월 4일 생성 작업 0개(조회된 목록 기준). 소스 차이 1건, loadedSourceVerified=false. 제품 원격 최근 커밋 목록 및 PR #4 open/미병합 확인. 업무 완료 E2E 증거 없음.",
+    "CURRENT_STATUS": "현장 읽기 정상. 오전 보관 보고서와 비교하여 관찰된 핵심 상태 변화 없음. 운영 E2E 미검증.",
+    "RETURN_TO": "JARVIS 실제 Codex 단일 업무 실행 및 결과 회수 게이트.",
+    "STOP_DOING": "현재 게이트와 관련성이 입증되지 않은 엔진·언어·DB 확장 또는 신규 SDK 교체를 필수 선행조건으로 삼는 일.",
+    "NEW_BRANCH_RISK": "별도 상품 발굴 제품 및 FreeLang/FX/AFJ/AFL-DB/AI OS/Agent Memory/Grok/Jev의 최신 작업과 JARVIS 차단 해소의 직접 관계는 UNVERIFIED. 신규 SDK 연구가 실행 검증을 대체하지 않도록 구분.",
+    "TODAY_ONE_JOB": "기존 승인 정책 내에서 JARVIS→Codex 실제 단일 업무 성공 종료 및 결과 회수 E2E 증거 1건 확보."
+  },
+  "evidence": {
+    "field_access": "READ_PASS",
+    "read_methods": [
+      "codex_status",
+      "runner_health",
+      "coding_task_list",
+      "GitHub search_commits/fetch_pr",
+      "prior report fetch_file"
+    ],
+    "codex_ready": true,
+    "authenticated": true,
+    "runner_health": "ok",
+    "runner_registered": 6,
+    "runner_expected": 6,
+    "advertised_tools": 41,
+    "task_count": 78,
+    "active_executions": 0,
+    "tasks_created_dec04_kst": 0,
+    "disk_drift": true,
+    "changed_files_count": 1,
+    "loaded_source_verified": false,
+    "product_commit": "69553030b9783e4669909d9736d0bce482ea5ca2",
+    "pr4": "open_unmerged",
+    "pr4_updated": "2026-11-23",
+    "prior_report_read": true,
+    "yesterday_canonical_md": "HTTP 404; suffixed paths not checked",
+    "codex_delegation": "EVIDENCE_MISSING",
+    "server_chain": "EVIDENCE_MISSING",
+    "gpt_wakeup": "EVIDENCE_MISSING"
+  },
+  "sources": [
+    "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+    "https://developers.openai.com/api/docs/guides/health-alerts",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/home-assistant/core/releases",
+    "https://github.com/livekit/agents/releases",
+    "https://docs.livekit.io/agents/multimodality/audio/wakeword/",
+    "https://github.com/dscripka/openWakeWord/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/openai/openai-agents-js/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/servers/releases",
+    "https://github.com/modelcontextprotocol/modelcontextprotocol/releases",
+    "https://github.com/modelcontextprotocol/servers/security/advisories",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/kimjindol2025/bigwash-jarvis/pull/4",
+    "https://github.com/kimjindol2025/bigwash-jarvis/commit/69553030b9783e4669909d9736d0bce482ea5ca2",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-04.md"
+  ],
+  "limits": "읽기 전용 현장 조회 및 공식 릴리스·문서·보안 권고 표본 확인. 실제 실행·브라우저 검증·설치 버전/보안 전수 검사 미실시. 외부 업데이트의 실제 적용은 미검증. 기존 보고서와 운영 코드·서버·설정 변경 없음. 기존 동일 날짜 기록을 보존하기 위해 별도 접미사 사용."
+}
