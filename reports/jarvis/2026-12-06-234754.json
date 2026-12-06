@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "status": "RETURN_SIGNAL",
+  "external_radar": [
+    {
+      "date": "2026-12-05",
+      "name": "MCP Git 서버 추가 High 보안 권고 2건",
+      "finding": "저장소 설정에 따른 의도하지 않은 프로그램 실행 위험 및 심볼릭 링크에 따른 저장소 경계 문제.",
+      "value": "자동 검수에서 읽기 성격의 Git 작업도 안전성을 별도로 검증해야 함.",
+      "placement": "Git 작업 어댑터 및 격리 작업본 검수 경계",
+      "risk": "실제 패키지 설치·영향 여부 UNVERIFIED. 자체 MCP 구현에 동일 취약점이 있다고 단정하지 않음. 기존 권고의 반복이 아닌 추가 권고이며 운영 변경 없음.",
+      "urls": [
+        "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q",
+        "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f3r7-67gq-3pp6"
+      ]
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "JARVIS가 실제 서버 업무를 사용자 재지시 없이 이어가고 결과를 검수·보고하는 구조. 서버 내부 연쇄와 외부 GPT 자동 재개는 별도 게이트.",
+    "CURRENT_WORK": "Codex 실제 명령 실행 복구 후보의 운영 적용 전 독립 검수.",
+    "BLOCKER": "실제 운영 셸 실행 성공 미입증. 수정 후보 보안 검토 중단 및 운영 미반영 보고. 현 연결에서는 실패 업무와 후보 업무 원본 재조회 불가.",
+    "WHY_WE_CAME_HERE": "실제 단일 업무를 성공시켜야 완료 이벤트 기반 후속 업무 연쇄가 의미를 갖기 때문.",
+    "YESTERDAY_RESULT": "직전 보관 보고서의 12월 5일 이벤트 관련 격리 시험 37/37 통과 기록은 이전 직접 조회에 근거하며 이번에는 재실행하지 않음. 12월 6일 사용자 제공 보고: 수정 후보 모의 모델 셸 시험 성공, 샌드박스 185 PASS, 프로젝트 87 PASS/2 SKIP; 독립 재검증 안 됨.",
+    "PASS_GATE": "OPEN — 승인된 보안 경계에서 실제 운영 Codex 단일 업무의 예상 stdout, 명령 종료 코드 0 및 동일 업무 결과 회수 증거 필요. 보안 검수 중단을 우회하지 않음. 완료 이벤트와 자동 기동은 후속 별도 게이트.",
+    "PASS_EVIDENCE": "직접 읽기: MCP READY 및 인증 정상, 시작/디스크 지문 차이 없음, Git 미커밋 항목 19개. 원본 실패 업무와 후보 결과는 현재 연결에서 NOT_FOUND. 같은 이름의 다른 연결은 추가 사용자 입력 필요로 조회 불가. 운영 명령 성공·보안 승인·실제 이벤트 수신 근거 EVIDENCE_MISSING.",
+    "CURRENT_STATUS": "GATE_OPEN / BLOCKED. 수정 후보 시험 성공 보고는 있으나 운영 복구 미확인. 직전 일별 보고서의 이벤트 시험보다 단일 실행 복구 검수가 우선.",
+    "RETURN_TO": "JARVIS 실제 Codex 단일 업무 실행·결과 회수 검증. 이후 기존 완료 이벤트 기반 연쇄 E2E.",
+    "STOP_DOING": "동일 실패 업무 반복 발행, 근거 없는 재시작, 보안 검수 생략, 현재 게이트와 무관한 신규 언어·엔진·DB 확장.",
+    "NEW_BRANCH_RISK": "FreeLang/FX/AFJ/AFL-DB/AI OS/Agent Memory/Workspace/Grok/Jev 추가 개발이 현 실행 장애 해결에 직접 필요한 근거 UNVERIFIED. 외부 음성 SDK 교체도 선행조건 아님.",
+    "TODAY_ONE_JOB": "기존 수정 후보의 독립 보안 검수 판정과 근거를 확보한다."
+  },
+  "evidence": [
+    {
+      "source": "MCP live status",
+      "verification": "DIRECT_READ",
+      "ready": true,
+      "authenticated": true,
+      "disk_drift": false,
+      "checked_kst": "2026-12-06T23:48:58+09:00"
+    },
+    {
+      "source": "project Git status",
+      "verification": "DIRECT_READ",
+      "uncommitted_entries": 19
+    },
+    {
+      "source": "current connection task results",
+      "verification": "NOT_FOUND",
+      "failure_task": "NOT_FOUND",
+      "candidate_task": "NOT_FOUND"
+    },
+    {
+      "source": "other connection",
+      "verification": "BLOCKED_USER_INPUT_REQUIRED"
+    },
+    {
+      "source": "user-provided candidate report",
+      "verification": "REPORTED_NOT_REVERIFIED",
+      "sandbox_pass": 185,
+      "project_pass": 87,
+      "project_skip": 2,
+      "mock_model": true,
+      "security_review": "BLOCKED",
+      "production_e2e": "UNVERIFIED"
+    },
+    {
+      "source": "prior archived event test",
+      "verification": "PRIOR_DIRECT_READ_NOT_RERUN",
+      "pass": 37
+    },
+    {
+      "source": "production command and client auto-resume",
+      "verification": "EVIDENCE_MISSING"
+    }
+  ],
+  "field_access": "READ_ONLY_OK_PARTIAL",
+  "limitations": "현장 MCP 읽기 성공. 신규 업무 발행·운영 적용·재시작·실행·배포 미실시. 공식 릴리스·문서·권고 표본 조회이며 설치 버전 및 전수 보안 감사 아님. 12월 6일 기존 MD/JSON을 읽어 비교했고 내용이 달라 별도 접미사로 보존. 비공개 로그, 코드, 작업 식별자 미포함.",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q",
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f3r7-67gq-3pp6",
+    "https://github.com/modelcontextprotocol/servers/security/advisories",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/modelcontextprotocol/modelcontextprotocol/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://github.com/livekit/agents/releases",
+    "https://docs.livekit.io/agents/multimodality/audio/wakeword/",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/openai/openai-agents-js/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-06.md"
+  ]
+}
