@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-10",
+  "status": "RETURN_SIGNAL",
+  "external_radar": [
+    {
+      "date": "2026-12-09",
+      "title": "Codex 0.175.0 안정 릴리스",
+      "change": "일부 CLI 설정 옵션을 구형 설정 키로 제한하고 전용 플래그·설정 파일 사용을 안내한다. Unix 로컬 실행에서 출력 파이프가 막혔을 때도 중단 가능하도록 개선했다.",
+      "why": "자동 업무 실행기의 버전 호환성과 중단·복구 처리에 직접 관련된다.",
+      "application": "기존 Codex 호출 어댑터의 버전 호환성 검수 참고. 운영 업그레이드 제안이 아니라 독립 검수 시 참고할 사항.",
+      "risk": "현재 설치 버전 및 새 버전의 격리 셸 장애 해결 여부 UNVERIFIED. 무검증 업그레이드·설정 변경 금지.",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+    }
+  ],
+  "return_fields": {
+    "PARENT_GOAL": "JARVIS가 사용자 재지시 없이 실제 서버 업무를 수행·연쇄 처리하고 결과를 검수·보고하는 구조. 서버 내부 연쇄와 외부 GPT 재개는 서로 다른 검증 게이트.",
+    "CURRENT_WORK": "기존 Codex 격리 실행 복구 후보의 독립 검수 단계.",
+    "BLOCKER": "수정 후보 원본을 두 MCP 연결에서 조회하지 못함. 독립 보안 검수 및 운영 단일 업무 실행 성공 증거 없음.",
+    "WHY_WE_CAME_HERE": "실제 단일 업무 명령 실행·결과 회수가 자동 업무 연쇄의 전제이기 때문.",
+    "YESTERDAY_RESULT": "2026-12-09 일별 원격 기록 없음(폴더 목록 및 MD 404). 전일 독립 판정 EVIDENCE_MISSING. 최근 보관 기록은 12월 8일 야간.",
+    "PASS_GATE": "EVIDENCE_MISSING (미폐쇄): 승인된 격리 경계를 유지한 실제 운영 단일 업무의 명령 종료 코드 0, 예상 출력, 동일 업무 결과 회수 및 보안 검수 증거 필요.",
+    "PASS_EVIDENCE": "MCP 직접 조회에서 인증·준비 정상, 기존 프로세스 유지, 관찰 대상 소스 지문 변화 없음. 로드된 바이트 증명은 미확인. 미커밋 항목 70개 직접 확인. 별도 JARVIS 저장소의 최신 커밋 날짜는 11월 22일(커밋 메타데이터만, 배포 증거 아님). 기존 격리 후보 시험 185 PASS 및 회귀 87 PASS/2 SKIP는 보고값으로 독립 재검증되지 않음.",
+    "CURRENT_STATUS": "BLOCKED / GATE_NOT_CLOSED. 운영 명령·독립 보안 검수 미실시. 기존 장애가 현재도 동일하게 재현되는지 또한 미검증.",
+    "RETURN_TO": "JARVIS 실제 운영 Codex 단일 업무 E2E 검증(후속 자동 연쇄의 전제).",
+    "STOP_DOING": "동일 실패 업무 반복 생성, 근거 없는 재시작, 현 장애와 무관한 언어·엔진 확장 및 신규 통합을 복구 작업과 혼합하는 행위.",
+    "NEW_BRANCH_RISK": "12월 8일 야간 기록 39개 대비 현재 미커밋 70개(+31). 별도 앱 관련 자료·소스 및 협업 문서가 섞여 있음. 개별 변경의 목적과 장애 원인 여부는 미검증; 사용자 별도 개발은 중단 대상이 아님.",
+    "TODAY_ONE_JOB": "기존 Codex 실행 복구 후보의 독립 보안 검수 증거를 확보한다."
+  },
+  "evidence": {
+    "field_access": "READ_ONLY_OK_PARTIAL",
+    "mcp_ready": true,
+    "authenticated": true,
+    "process_unchanged": true,
+    "observed_disk_drift": false,
+    "loaded_source_verified": false,
+    "candidate_lookup_two_connections": "NOT_FOUND",
+    "working_tree_entries": 70,
+    "previous_entries": 39,
+    "private_repo_latest_commit_date": "2026-11-22",
+    "previous_daily_archive": "EVIDENCE_MISSING",
+    "operation_e2e": "UNVERIFIED",
+    "security_review": "EVIDENCE_MISSING",
+    "historical_tests": {
+      "sandbox_pass": 185,
+      "regression_pass": 87,
+      "regression_skip": 2,
+      "verification": "REPORTED_ONLY"
+    },
+    "production_changes": 0
+  },
+  "scope": "직전 24시간 중심 공개 릴리스·공식 문서 표본 확인. 새롭게 확인된 주요 항목은 Codex 안정판이며 다른 자료에서 현 복구 우선순위를 변경할 근거는 확인되지 않음. 공개 페이지의 표본 조회로 전체 변경 이력·설치 버전·실제 영향은 미검증. 서버는 읽기 전용 일부 접근만 수행. 운영 명령 실행·보안 시험·소스 수정·재시작·배포 미실시. 12월 9일 기록 누락을 발견했으나 당시 확인 결과를 소급 추정해 작성하지 않음.",
+  "sources": [
+    "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://www.home-assistant.io/changelogs/core-2026.12",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://docs.livekit.io/agents/multimodality/audio/wakeword/",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/openai/openai-agents-js/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/openai/openai-python/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/servers/releases",
+    "https://github.com/modelcontextprotocol/servers/security/advisories",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-08-233800.md"
+  ]
+}
