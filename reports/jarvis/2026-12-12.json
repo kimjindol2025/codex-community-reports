@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "status": "RETURN_SIGNAL",
+  "external_radar": [
+    {
+      "date": "2026-12-10",
+      "source": "https://www.home-assistant.io/changelogs/core-2026.12/",
+      "finding": "Home Assistant 2026.12.2 긴급 보안 업데이트: 취약한 JSON 처리 라이브러리 orjson을 수정된 meteorjson으로 교체.",
+      "application": "Home Assistant 연동 또는 설치 환경에 해당하는 경우 적용 가치 높음. 현재 사용 및 버전은 미확인. 의존성과 호환성을 점검하고 해당 환경에만 공식 패치를 적용."
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "사용자 재입력 없이 JARVIS가 Codex 결과를 받아 후속 업무를 실행하는 구조.",
+    "CURRENT_WORK": "기존 MCP 완료 이벤트의 실제 클라이언트 구독 경로 검증.",
+    "BLOCKER": "서버 소스의 이벤트 업무 입력 4개와 현재 연결의 노출 스키마 불일치. 이벤트 소스 조회도 404로 차단. 운영 도구 스키마 및 실제 구독은 미확인.",
+    "WHY_WE_CAME_HERE": "수동 결과 조회를 없애고 실패를 포함한 업무 종료 시 자동 복귀하려는 목적.",
+    "YESTERDAY_RESULT": "12월 11일 직접 조회에서 업무 접수·최종 결과 회수 성공, Codex 셸 실행 실패. 기존 이벤트 코드에서 완료/실패/중단/시간초과가 발송 대상이며 workflow_id 등 입력이 존재함을 확인. 37개 테스트 통과 기록 확인(이전 격리 작업본). 별도 서버 보고의 3 PASS/0 FAIL은 독립 재실행 아님.",
+    "PASS_GATE": "OPEN / UNVERIFIED: 실제 구독, 연관된 업무 완료 이벤트 수신, 사용자 재입력 없는 GPT 복귀 및 후속 업무 실행의 상관관계 증거 필요.",
+    "PASS_EVIDENCE": "현 실행 codex_status ready=true, authenticated=true, 도구 수 41, 디스크 드리프트 없음(로드 바이트 증명 아님). 현 연결의 업무 생성 입력은 task뿐임. 이벤트 소스 조회 HTTP 404. 이전 직접 조회의 소스 및 실행 결과는 참고. 실제 구독·전달·복귀 EVIDENCE_MISSING.",
+    "CURRENT_STATUS": "BLOCKED / GATE_NOT_CLOSED. 정상 개발 업무의 셸 실행 장애는 별도 OPEN. 실패 종료 이벤트로도 자동 복귀 시험 가능하나 실구독 전제.",
+    "RETURN_TO": "JARVIS 완료 이벤트 기반 자동 복귀 실증.",
+    "STOP_DOING": "구독 확인 없는 타이머 시험, 셸 복구를 이벤트 구독의 필수 전제로 취급하기, 엔진 재개발 및 보안 격리 완화.",
+    "NEW_BRANCH_RISK": "Bash 복구·신규 진단 개발이 원래 자동 복귀 목표를 대체할 위험. 원시 운영 스키마와 클라이언트 등록 정보 비교가 필요하며 원인은 아직 미확정.",
+    "TODAY_ONE_JOB": "승인된 Work 플러그인 재검색 경로에서 기존 191 완료 이벤트의 실제 구독 등록 가능 여부를 검증한다."
+  },
+  "evidence": {
+    "current_direct": {
+      "codex_ready": true,
+      "codex_authenticated": true,
+      "advertised_tool_count": 41,
+      "disk_drift_detected": false,
+      "checked_at": "2026-12-12T00:08:27+09:00",
+      "client_task_create_fields": [
+        "task"
+      ],
+      "event_source_discovery": "BLOCKED_HTTP_404"
+    },
+    "prior_direct": {
+      "date": "2026-12-11",
+      "manual_task_result": "PASS",
+      "shell_execution": "FAIL",
+      "event_terminal_states": [
+        "completed",
+        "failed",
+        "interrupted",
+        "timed_out"
+      ],
+      "server_source_extra_fields": [
+        "workflow_id",
+        "workflow_step",
+        "timeout_seconds",
+        "delay_seconds"
+      ],
+      "prior_test_record": "37 PASS (isolated worktree, not rerun today)"
+    },
+    "prior_report": {
+      "test": "3 PASS / 0 FAIL",
+      "independent_verification": false
+    },
+    "operational_subscription": "EVIDENCE_MISSING",
+    "automatic_resume": "UNVERIFIED"
+  },
+  "sources": [
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://www.home-assistant.io/changelogs/core-2026.12/",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/openai/openai-python/releases",
+    "https://github.com/modelcontextprotocol/servers/releases"
+  ],
+  "scope": "직전 24시간 중심 공식 릴리스 및 문서 표본. 이전 날짜의 보안 패치는 적용 중요성 때문에 포함. 전체 변경 및 실제 설치 버전 미확인.",
+  "field_access": "PARTIAL: 191 상태와 연결 스키마 확인, 실구독 확인 차단",
+  "operational_changes": "NONE"
+}
