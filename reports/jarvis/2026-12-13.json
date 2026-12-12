@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Seoul",
+  "status": "RETURN_SIGNAL",
+  "scope": "2026-12-12 00:07 ~ 2026-12-13 00:07 KST 중심 공개 릴리스·공식 문서 표본. 12월 11일 MCP 보안/신뢰 모델 변경은 전일 보고서에 없고 영향이 커 포함. 나머지 릴리스 및 API 문서에서 현재 자동 복귀 blocker를 직접 해소하는 추가 변화는 확인하지 못함. 전수 조사 아님.",
+  "external_radar": [
+    {
+      "date": "2026-12-11",
+      "project": "MCP reference servers v2.8.0",
+      "source": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+      "summary": "fetch 2026.12.11과 filesystem 2.4.3 보안 수정. git 2026.12.11은 저장소 자체를 신뢰하는 모델로 변경하여 저장소 설정·훅에 대한 별도 실행 방어를 제거.",
+      "application": "해당 참조 서버를 사용하는 경우 의존성 목록과 신뢰 경계를 점검. 비신뢰 저장소에 git 서버를 연결하지 않음. 자체 191 MCP가 해당 패키지를 사용한다는 증거는 없음. 날짜 버전 npm 패키지는 명시 버전 설치 필요."
+    },
+    {
+      "date": "2026-12-12",
+      "project": "LangGraph 1.3.3",
+      "source": "https://github.com/langchain-ai/langgraph/releases",
+      "summary": "동일 TranscriptChannel 스레드의 두 실행 완료, 저장 실패 후 비동기 실행 중지 수정, v3 이벤트 스트리밍 폐기 예정.",
+      "application": "메모리/복귀 엔진을 사용하는 경우 회귀 검증 후보. Work MCP Events 대체 기능이 아니며 현재 사용 버전 미확인."
+    }
+  ],
+  "PARENT_GOAL": "JARVIS가 서버 에이전트의 업무 결과를 사용자 재입력 없이 받아 검수하고 후속 업무를 실행하는 구조.",
+  "CURRENT_WORK": "기존 191 MCP의 완료 이벤트 구독·웹훅 전달·Work 자동 복귀 실증.",
+  "BLOCKER": "확장 도구 스키마는 현재 노출되지만 이벤트 소스 조회는 HTTP 404. 운영 상태 재조회는 사용자 승인 필요로 차단. 실구독·실전달 증거 없음.",
+  "WHY_WE_CAME_HERE": "서버에 업무 위임한 뒤 수동 상태 조회가 필요한 병목을 제거하기 위해.",
+  "YESTERDAY_RESULT": "12월 12일 대화에서 확장 스키마 4개 노출 확인, 이벤트 소스 조회 404 보고. Claude Routine은 대안으로 논의됐으나 실제 기동 증거 없음.",
+  "PASS_GATE": "OPEN / UNVERIFIED — 실제 구독 ID와 검증된 콜백, 시험 업무 종료 이벤트의 2xx 전달, 사용자 입력 없는 Work 응답 및 다음 업무 실행을 연결한 증거 필요.",
+  "PASS_EVIDENCE": "현재 callable schema 직접 확인: 업무 입력 task, workflow_id, workflow_step, timeout_seconds, delay_seconds. 191 도구 41개. 이벤트 소스 조회 직접 호출 HTTP 404. 운영 상태 재조회 승인 필요. 실구독·복귀 EVIDENCE_MISSING. 전일 보관 보고서 원격 재조회 확인.",
+  "CURRENT_STATUS": "SCHEMA_GATE_CLOSED(노출만) / EVENT_GATE_OPEN / BLOCKED. 서버 실호출 및 자동 복귀 미검증.",
+  "RETURN_TO": "기존 191 완료 이벤트를 이용한 JARVIS 자동 복귀 실증.",
+  "STOP_DOING": "이미 노출된 스키마의 반복 수정, 구독 없는 300초 시험, 신규 엔진 개발 또는 격리 완화로 우회.",
+  "NEW_BRANCH_RISK": "Claude Routine과 신규 에이전트 구조는 비교 대안이지 기존 Work 구독 성공 증거가 아니다. 보안 패치는 실제 사용하는 의존성에만 적용.",
+  "TODAY_ONE_JOB": "기존 191 플러그인의 Work 채팅에서 codex.task.finished 실제 구독 등록과 콜백 검증의 증거를 확보한다.",
+  "evidence": {
+    "schema": {
+      "status": "PASS",
+      "fields": [
+        "task",
+        "workflow_id",
+        "workflow_step",
+        "timeout_seconds",
+        "delay_seconds"
+      ],
+      "tool_count": 41,
+      "scope": "현재 제공되는 호출 정의만 확인"
+    },
+    "event_discovery": {
+      "status": "BLOCKED",
+      "http_status": 404
+    },
+    "runtime": {
+      "status": "BLOCKED",
+      "reason": "사용자 입력 필요로 직접 상태 확인 불가"
+    },
+    "subscription": {
+      "status": "EVIDENCE_MISSING"
+    },
+    "auto_resume": {
+      "status": "UNVERIFIED"
+    },
+    "prior_report": {
+      "status": "READ",
+      "date": "2026-12-12",
+      "blob_sha": "d21a6d231879902a32e8565c03a36d4045c09a73"
+    },
+    "field_access": "PARTIAL",
+    "production_changes": false,
+    "task_dispatched": false
+  },
+  "sources": [
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://www.home-assistant.io/changelogs/core-2026.12/",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-12.md"
+  ]
+}
