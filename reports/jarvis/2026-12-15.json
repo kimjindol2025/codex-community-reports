@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-15",
+  "classification": "RETURN_SIGNAL / AUTH_RESPONSE_REGRESSION_FAIL",
+  "external_radar": [],
+  "external_status": "NO_CHANGE",
+  "fields": {
+    "PARENT_GOAL": "BIGWASH JARVIS가 191 서버 업무의 완료 이벤트를 받아 사용자 재입력 없이 검수 및 후속 업무로 복귀한다. 12월 14일 사용자의 복귀 지시와 직전 보고로 확인.",
+    "CURRENT_WORK": "이벤트 전용 OAuth 도구의 최종 MCP 인증 오류 전달 회귀 검증.",
+    "BLOCKER": "12월 14일 격리 시험에서 일반 응답 변환이 재인증 오류를 보존하지 못한 것이 재현됨. 신규 수정본의 독립 검증 증거 부족. 오늘 연결 권한 목록에도 offline_access 없음; 이벤트 소스 조회 404.",
+    "WHY_WE_CAME_HERE": "서버 업무 완료 후 사용자가 다시 결과를 요청해야 하는 구조를 없애려는 이벤트 구독 시험에서 OAuth 권한 및 이벤트 노출에 막혔기 때문.",
+    "YESTERDAY_RESULT": "12월 14일 08:32 KST 이후 대화의 직접 실행 증거: 운영 진단 ready/authenticated, 도구 46개, 디스크 드리프트 없음. 해당 시점의 운영 진단 스냅샷과 격리본 두 대상 파일 SHA-256 일치. 가상 HTTP 요청에서 인증 오류 전달 실패, 종료 코드 1. 신규 수정본은 접근 범위 밖. 운영 변경 없음.",
+    "PASS_GATE": "OPEN / UNVERIFIED. 신규 수정본에서 최종 MCP 재인증 오류가 보존되는 회귀 PASS 필요. 이후 실제 동의 및 grant, events/list·subscribe, 서명된 완료 이벤트 수신, 300초 읽기 전용 업무 후 사용자 재입력 없는 Work 복귀 증거로 상위 게이트 CLOSED.",
+    "PASS_EVIDENCE": "12월 14일 직접 실행에서 HTTP 200 응답의 오류 플래그가 false이고 인증 메타데이터가 최종 result에 직접 노출되지 않았음(합성 테스트, 실제 OAuth E2E 아님). 오늘 연결 OAuth 권한 5개를 직접 조회했으며 offline_access 없음. 이벤트 소스 조회 404. 오늘 191 진단·작업 목록·기존 실행 결과 재조회는 사용자 입력 요구로 BLOCKED. 수정본 및 현재 운영 상태의 최신 증거 EVIDENCE_MISSING.",
+    "CURRENT_STATUS": "AUTH_RESPONSE_REGRESSION_FAIL (12월 14일) / AUTH_GATE_OPEN / EVENT_GATE_OPEN / 최신 191 현장 재검증 BLOCKED.",
+    "RETURN_TO": "191 MCP 완료 이벤트 실제 구독 및 Work 자동 복귀 실증.",
+    "STOP_DOING": "권한 요청이 바뀌지 않은 재인증 반복, 구독 없는 300초 시험, FreeLang/FX/AFJ/AFL-DB·신규 에이전트 내부 개선으로의 무관한 분기, 보안 격리 완화.",
+    "NEW_BRANCH_RISK": "기존 수정 후보가 보이지 않는다는 이유로 신규 인증 시스템을 중복 구현하거나 다른 실행 엔진을 도입하는 것은 원래 blocker 해결을 지연시킬 수 있음. 외부 API 장시간 실행 기능은 Work 이벤트 수신 대체 증거가 아님.",
+    "TODAY_ONE_JOB": "기존 codex_event_auth_check 수정본의 최종 MCP 응답 보존 회귀 테스트 PASS 증거를 확보한다."
+  },
+  "evidence": {
+    "scope": "2026-12-14 00:07 ~ 2026-12-15 00:07 KST 중심 공식 문서 및 공개 릴리스 표본; 이전 주요 변경과 12월 14일 대화 실행 증거 비교. 전수 조사 아님.",
+    "field_access": "PARTIAL",
+    "external_note": "NO_CHANGE: 조사 표본에서 새로 보고할 중요한 외부 변화는 확인되지 않음. Home Assistant 2026.12.2 긴급 보안 패치(12월 10~11일)는 12월 12일 보고에, LangGraph 1.3.3 및 MCP 참조 서버 보안 변경은 12월 13일 보고에, Responses API 장시간 실행 기능은 12월 14일 보고에 이미 포함. 기존 의존성의 적용 여부는 미확인. 공개 문서는 도구 OAuth 메타데이터와 런타임 오류 응답을 함께 요구하며, MCP Events는 실제 구독·콜백을 별도로 요구함. 문서 자체의 변경 시점은 미확인.",
+    "direct_today": {
+      "recorded_scope_count": 5,
+      "offline_access_granted": false,
+      "event_source_lookup_http": 404,
+      "server_runtime_recheck": "BLOCKED: interactive authorization required",
+      "task_list_recheck": "BLOCKED: interactive authorization required",
+      "prior_execution_recheck": "BLOCKED: interactive authorization required"
+    },
+    "prior_direct_conversation_evidence": {
+      "date": "2026-12-14",
+      "runtime_ready": true,
+      "authenticated": true,
+      "tool_count": 46,
+      "disk_drift": false,
+      "loaded_source_verified": false,
+      "source_file_hash_match": true,
+      "synthetic_http_result": {
+        "http_status": 200,
+        "error_flag": false,
+        "top_level_auth_metadata": false,
+        "nested_auth_metadata": true,
+        "exit_code": 1
+      },
+      "test_status": "FAIL",
+      "source": "12월 14일 대화의 실제 191 MCP 도구 결과. 현재 실행에서 원격 재조회하지 못함."
+    },
+    "missing": [
+      "기존 수정 후보의 독립 검수 및 PASS 로그",
+      "현재 191 서버 최신 런타임 진단",
+      "실제 추가 권한 발급",
+      "실제 events/list·subscribe 및 콜백",
+      "사용자 재입력 없는 Work 복귀"
+    ],
+    "changes_to_191": "NONE",
+    "public_redaction": "비공개 소스·로그 원문·내부 경로·식별자·인증 비밀값 미포함"
+  },
+  "sources": [
+    "https://developers.openai.com/plugins/build/auth",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/modelcontextprotocol/servers/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://alerts.home-assistant.io/alerts/orjson/",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-12.json",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-13.json",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-14.json"
+  ]
+}
