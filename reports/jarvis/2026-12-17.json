@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-17",
+  "classification": "EXTERNAL_CHANGE (이전 미보고) / RETURN_GATE_UNCHANGED",
+  "external_radar": [
+    {
+      "date": "2026-12-14 (GitHub 공개 날짜; 이전 일일 보고 미포함)",
+      "title": "LangGraph checkpoint 4.4.0",
+      "change": "체크포인트 저장 인터페이스에 대화 기록 저장과 TranscriptChannel을 추가하고 별도의 conformance 패키지 0.0.3을 공개했다. Python 3.10 지원을 종료하고 langsmith 의존성의 orjson 제거를 반영했다.",
+      "importance": "대화 기록과 업무 상태 저장의 계약을 분리하고 저장 구현의 호환성을 검증하는 비교 자료.",
+      "placement": "향후 BIGWASH JARVIS의 업무 복구 및 Agent Memory/Workspace 저장 인터페이스.",
+      "risk": "실제 사용 중인 엔진인지 미확인. 기존 저장소 마이그레이션 및 Python 버전 호환 시험 필요. 지금 도입하거나 엔진을 교체하지 않는다.",
+      "source": "https://github.com/langchain-ai/langgraph/releases"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "BIGWASH JARVIS가 서버 완료 이벤트를 받아 사용자 재입력 없이 검수 및 후속 업무로 복귀한다. 12월 14일 사용자 복귀 지시 및 12월 16일 원격 보고서와 일치.",
+    "CURRENT_WORK": "기존 이벤트 전용 인증 수정본의 최종 MCP 오류 응답 보존 검증.",
+    "BLOCKER": "오늘 권한 조회에서 offline_access 미승인, 이벤트 소스 조회 404. 191 직접 진단은 사용자 입력 요구로 차단. 수정 후보는 GitHub 기본 브랜치 파일 조회 404, 관련 커밋 검색 0건; 별도 작업본 존재 여부 미확인.",
+    "WHY_WE_CAME_HERE": "서버 작업 완료 후 수동 조회를 없애기 위한 이벤트 구독 과정에서 인증 및 이벤트 노출에 막혔다.",
+    "YESTERDAY_RESULT": "12월 16일 원격 JSON 재조회: 승인 범위 5개, 이벤트 소스 조회 404, 191 진단 시간 초과. 신규 수정 후보 검증 미완료.",
+    "PASS_GATE": "OPEN / EVIDENCE_MISSING. 하위 게이트는 실제 수정 후보의 최종 MCP 오류 결과 보존 회귀 PASS. 상위 게이트는 실제 이벤트 구독 및 검증된 콜백과 300초 읽기 전용 시험의 사용자 재입력 없는 복귀. offline_access 자체는 공개 이벤트 문서상 보편 필수라고 단정할 수 없으며 현재 191 구현의 grant 조건과 구분한다.",
+    "PASS_EVIDENCE": "오늘 직접 연결 권한 조회 성공: 5개, offline_access 없음. 이벤트 소스 조회 404(연결 작업 호출 오류이며 서버 events/list 직접 응답이 아님). GitHub 기본 브랜치 수정 후보 경로 404 및 검색 0건. 12월 16일 원격 보고서 blob 1adcca78d213fd9692e3194fc12d04ef4bc4ac6d 재조회. 12월 14일 합성 시험 FAIL은 과거 증거로만 인용.",
+    "CURRENT_STATUS": "BLOCKED / AUTH_GATE_OPEN / EVENT_GATE_OPEN / 현장 최신 증거 EVIDENCE_MISSING.",
+    "RETURN_TO": "기존 191 완료 이벤트 실제 구독 및 Work 자동 복귀 실증.",
+    "STOP_DOING": "동일 재인증 반복, 미구독 상태 지연 업무 시험, 인증 중복 개발, 무관한 언어·DB 엔진 개선 및 보안 격리 완화.",
+    "NEW_BRANCH_RISK": "LangGraph 체크포인트는 후속 저장 계약 비교 후보. 현재 이벤트 구독 blocker와 직접 관련 없어 도입 보류.",
+    "TODAY_ONE_JOB": "기존 codex_event_auth_check 수정본의 최종 MCP 인증 오류 응답 보존 회귀 PASS 증거를 확보한다."
+  },
+  "evidence": {
+    "scope": "2026-12-16 00:07 ~ 2026-12-17 00:07 KST 중심 공개 릴리스·공식 문서 표본; 이전 미보고 릴리스 포함. 전수 조사 아님.",
+    "field_access": "PARTIAL",
+    "direct_today": {
+      "recorded_scope_count": 5,
+      "offline_access_granted": false,
+      "event_source_lookup": "HTTP 404, action not found; not raw server events/list",
+      "server_diagnostics": "BLOCKED: 사용자 입력 필요",
+      "candidate_default_branch_lookup": "HTTP 404; 별도 작업본 부재를 증명하지 않음",
+      "candidate_commit_search_count": 0,
+      "prior_report_blob_sha": "1adcca78d213fd9692e3194fc12d04ef4bc4ac6d"
+    },
+    "prior_evidence": {
+      "date": "2026-12-14",
+      "test_status": "FAIL",
+      "http_status": 200,
+      "error_flag": false,
+      "top_level_auth_metadata": false,
+      "exit_code": 1,
+      "verified_again_today": false
+    },
+    "missing": [
+      "신규 수정 후보 및 독립 회귀 PASS",
+      "최신 191 진단",
+      "실제 grant·이벤트 구독·콜백",
+      "사용자 입력 없는 복귀"
+    ],
+    "external_note": "OpenAI Agents 및 LiveKit Agents 릴리스는 12월 16일 보고와 중복. Home Assistant 12월 15일 WLED 발표는 현재 범위와 직접 관련 없음. LangGraph CLI 0.5.2의 12월 15일 변경은 현재 blocker에 적용할 근거 없음. Leon 상세 재조회 실패; 나머지 공개 표본에서 새 직접 해결책 미확인. MCP Events 문서는 이벤트 메서드 및 서명 콜백을 요구하나 offline_access 문자열은 확인되지 않음. 문서 변경일은 미확인.",
+    "changes_to_191": "NONE",
+    "privacy": "비공개 코드, 내부 경로, 로그 원문 및 인증 비밀값 제외"
+  },
+  "sources": [
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/modelcontextprotocol/servers/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/plugins/build/auth",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-16.json"
+  ]
+}
