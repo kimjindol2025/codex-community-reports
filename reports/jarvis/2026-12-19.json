@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-19",
+  "classification": "RETURN_SIGNAL / RESPONSE_GATE_CLOSED / INTEGRATION_GATE_OPEN",
+  "external_radar": [
+    {
+      "date": "2026-12-17 (공개일; 한국시간 12월 18일)",
+      "title": "LiveKit Agents 1.9.5",
+      "change": "중첩된 매핑과 시퀀스까지 개인정보 표시 키를 재귀적으로 제거하도록 텔레메트리 필터 개선.",
+      "importance": "음성 비서의 도구 호출과 대화 추적에 개인정보가 포함될 수 있으므로 관측 데이터 유출 위험을 줄이는 참고 사례.",
+      "placement": "향후 BIGWASH JARVIS 음성 계층의 로그·추적 필터",
+      "risk": "현재 LiveKit 사용 여부 미확인. 표시되지 않은 민감정보까지 제거된다는 뜻은 아니므로 합성 데이터로 별도 검증 필요. 현 이벤트 복귀 작업과 분리.",
+      "source": "https://github.com/livekit/agents/releases"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "BIGWASH JARVIS가 서버 작업 완료 이벤트를 받아 사용자 재입력 없이 검수·후속 작업으로 복귀한다. 12월 14일 복귀 지시와 12월 18일 보고서에 일치.",
+    "CURRENT_WORK": "기존 이벤트 인증 도구 수정 후보의 실제 서비스 연결 검수.",
+    "BLOCKER": "격리 후보의 응답 보존 회귀는 PASS지만 서비스 시작 코드에서 실제 grant 검증 함수를 해당 도구에 전달하지 않음. 운영에는 신규 도구 미등록, 현재 연결에 offline_access 미부여, 이벤트 소스 조회 도구 404. 구독·콜백 미검증. 별도 Codex 격리 셸 실패는 최근 보고가 있으나 해당 작업 ID 재조회 실패로 현재 상태 UNVERIFIED.",
+    "WHY_WE_CAME_HERE": "작업 완료 후 수동 결과 조회를 제거하려고 기존 MCP 이벤트 구독을 시도했고, 인증 오류 메타데이터가 일반 성공 응답으로 변환되는 문제를 발견했다.",
+    "YESTERDAY_RESULT": "12월 18일 원격 보고서에서는 수정 후보 독립 조회가 차단됐다. 이후 대화에서 Codex 업무 접수 및 수동 회수 성공, 격리 셸 실패가 보고됐으나 오늘 해당 두 작업 재조회는 찾을 수 없음.",
+    "PASS_GATE": "응답 보존 하위 게이트 CLOSED (격리 후보의 보존 회귀 5/5 PASS 로그 직접 조회 및 변경 파일 해시 일치). 실제 grant 연결 게이트 OPEN: 현재 후보 부트스트랩에 검증기 연결 누락. 상위 이벤트 자동 복귀 게이트 OPEN / UNVERIFIED.",
+    "PASS_EVIDENCE": "오늘 서버 준비·인증 정상, 도구 46개, 디스크 지문 변화 없음(로드된 코드 자체 미검증) 확인. 격리 업무 125개 중 기존 4파일 수정 후보 발견. 완료된 실행 종료 0, 테스트 5/5 PASS, 합성 HTTP 최종 응답 오류 플래그 및 최상위 인증 메타데이터 보존 확인. 네 변경 파일 읽기 및 해시 대조. 실제 진입점에는 grant 검증기 주입 없음; 합성 테스트는 이를 주입. 실제 OAuth 발급/구독은 미검증.",
+    "CURRENT_STATUS": "PARTIAL_PASS / BLOCKED. 응답 보존 해결 후보 확보; 서비스 통합 결함 발견. 운영 미적용.",
+    "RETURN_TO": "기존 191 MCP 이벤트 인증 경로의 실제 grant 검증 연결 후 이벤트 구독 및 자동 복귀 실증.",
+    "STOP_DOING": "응답 보존 수정의 중복 구현, 구독 없는 300초 시험, 반복 로그인, 새 인증 엔진·언어·DB 개발 및 보안 격리 완화.",
+    "NEW_BRANCH_RISK": "격리 셸 진단을 이벤트 인증과 섞거나, 새로운 음성/오케스트레이션 엔진으로 방향을 바꾸면 원래 목표가 지연됨. 셸 문제는 실제 실행 업무가 필요할 때 별도 검증.",
+    "TODAY_ONE_JOB": "기존 수정 후보의 서비스 진입점에서 실제 grant 검증기 연결을 검증하는 통합 회귀 1건을 확보한다."
+  },
+  "evidence": {
+    "scope": "2026-12-18 00:00 ~ 2026-12-19 00:15 KST 중심 공식 문서·릴리스 표본 및 오늘 서버 읽기 전용 확인. 전수 조사 아님.",
+    "field_access": "PARTIAL; 191 runtime 및 기존 격리 후보 조회 가능, 이전 Codex 개별 업무 재조회 불가",
+    "direct_today": {
+      "runtime_ready": true,
+      "authenticated": true,
+      "advertised_tools": 46,
+      "new_auth_tool_advertised": false,
+      "disk_drift": false,
+      "loaded_source_verified": false,
+      "observed_at_utc": "2026-12-18T15:15:28.741Z",
+      "recorded_scope_count": 5,
+      "offline_access_granted": false,
+      "event_source_lookup": "HTTP 404 action not found; 실제 서버 events/list 응답 아님",
+      "candidate_original_path": "not found",
+      "isolated_tasks_listed": 125,
+      "candidate_found": true,
+      "candidate_changed_files": 4,
+      "candidate_sha_match_count": 4,
+      "stored_execution_exit_code": 0,
+      "stored_execution_tests_pass": 5,
+      "stored_execution_tests_fail": 0,
+      "virtual_http_error_flag": true,
+      "virtual_http_top_level_auth_metadata": true,
+      "fresh_test_execution": false,
+      "actual_grant_checker_in_service_entrypoint": false,
+      "previous_codex_task_status_reads": "2건 ID not found; 현재 셸 복구 여부 미확인"
+    },
+    "previous_report": {
+      "date": "2026-12-18",
+      "blob_sha": "4ab1c29f7771d55b12a0cc44b14699e7debf18ed"
+    },
+    "missing": [
+      "실제 서비스 진입점 grant 검증 통합 회귀",
+      "실제 OAuth 발급 및 ChatGPT 재인증",
+      "실제 구독·콜백 전달",
+      "사용자 재입력 없는 자동 복귀",
+      "현재 Codex 격리 셸 실행 결과"
+    ],
+    "external_note": "Wakeword 2.2.0 및 Agents 1.9.4는 전일 보고와 중복. LangGraph 1.3.4, Agents SDK 알파 및 HA 12월 10일 보안 갱신은 최근 기존 항목이며 현재 사용 여부 불명. Pipecat·Leon 릴리스 목록 및 OpenAI API 변경 기록, MCP 공식 문서/회의/제안 표본 확인. OpenAI 12월 18일 Python SDK의 Responses 도구 결과 오디오 지원은 향후 후보이나 현 작업과 무관. 공식 Events 문서에서 offline_access 보편 필수 문구 미확인. 현재 운영 도입 변경 없음.",
+    "changes_to_191": "NONE; 기존 실행 로그와 파일 읽기만 수행",
+    "privacy": "비공개 경로·코드·로그 원문·인증정보·업무 ID 제외"
+  },
+  "sources": [
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/openai/openai-python/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://blog.modelcontextprotocol.io/posts/",
+    "https://voting.modelcontextprotocol.io/p/seps",
+    "https://meet.modelcontextprotocol.io/",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-18.json"
+  ]
+}
