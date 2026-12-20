@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-21",
+  "classification": "EXTERNAL_SECURITY_SIGNAL / RETURN_EVIDENCE_MISSING",
+  "external_radar": [
+    {
+      "date": "2026-12-19 KST (공개 페이지 12월 18일 19:41)",
+      "title": "LiveKit Agents 1.9.6 — MCP 도구 허용 목록 보안 수정",
+      "change": "빈 허용 목록이 모든 도구를 노출하던 오류를 수정. 이제 빈 목록은 도구를 허용하지 않고 None은 전체 허용을 뜻한다.",
+      "importance": "권한 없는 음성 에이전트가 제어·관리 도구에 접근하지 못하도록 하는 데 중요.",
+      "placement": "향후 LiveKit 기반 JARVIS 도구 접근 제어 계층.",
+      "risk": "실제 설치 여부 미확인. 사용 중이라면 버전과 빈 목록 의미를 확인하고 서버 측 권한도 별도로 유지해야 한다.",
+      "source": "https://github.com/livekit/agents/releases"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "OpenAI Agents Python SDK v0.28.0",
+      "change": "만료된 Streamable HTTP 세션 갱신을 선택적으로 지원하고 타입 지정 A2A 클라이언트 및 에이전트별 로컬 MCP 승인 기능을 추가.",
+      "importance": "자체 JARVIS 오케스트레이터의 세션 복구와 위임 권한 검증에 적용 후보.",
+      "placement": "자체 API 기반 에이전트 감독·MCP 클라이언트 계층.",
+      "risk": "SDK 세션 갱신은 OAuth grant 갱신이나 ChatGPT 웹훅 복귀와 별개. 현행 191 인증 문제 해결로 간주하지 않는다.",
+      "source": "https://github.com/openai/openai-agents-python/releases"
+    },
+    {
+      "date": "2026-12-19 공개 (한국시간 12월 20일)",
+      "title": "LiveKit Agents 2.0.0b3",
+      "change": "오래된 워커 연결을 3초 내 감지, 스크립트 실행 워커의 A2A 위임 오류 수정.",
+      "importance": "분산 워커 연결 상태 및 위임 실패 감지에 참고 가능.",
+      "placement": "향후 JARVIS 워커 감독 계층.",
+      "risk": "베타이므로 운영 전환하지 않으며 191 적용 여부도 미검증.",
+      "source": "https://github.com/livekit/agents/releases"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "BIGWASH JARVIS가 서버 완료 이벤트를 받아 사용자 재입력 없이 결과 검수·후속 업무로 복귀한다. 사용자 기존 지시 및 12월 20일 원격 기록에 일치.",
+    "CURRENT_WORK": "기존 이벤트 인증 수정 후보의 실제 서비스 grant 검증 연결 확인.",
+    "BLOCKER": "오늘 191 직접 조회는 사용자 입력이 필요한 연결 단계에서 중단. 기존 후보의 진입점 연결 누락(12월 19일 기록), 실제 구독 및 복귀 증거 미확보. 현재 서버 상태는 UNVERIFIED.",
+    "WHY_WE_CAME_HERE": "업무 접수 뒤 수동 결과 조회를 제거하기 위해 이벤트 인증 및 구독 경로를 검증 중.",
+    "YESTERDAY_RESULT": "12월 20일 원격 JSON 재조회: MCP 준비·인증 정상, 46개 도구, 후보 재조회 시간 초과, 전일 응답 보존 5/5 PASS 기록. 오늘 해당 테스트를 재실행하지 못함.",
+    "PASS_GATE": "UNVERIFIED — 실제 grant 연결, 이벤트 구독, 완료 이벤트 수신 및 무입력 복귀. 과거 응답 보존 하위 테스트 기록만 존재.",
+    "PASS_EVIDENCE": "12월 20일 보관 JSON 원격 재읽기 성공. gpt191 기본 브랜치 최근 커밋 조회 결과 첫 SHA 029249e55b1f631b4f1981cbd227929892eb9a80 (이전 기록과 동일; 운영 배포 증거 아님). 오늘 191 현장 실행 증거 없음. 이벤트 소스 조회 도구도 404(서버 events/list 결과가 아님).",
+    "CURRENT_STATUS": "BLOCKED / EVIDENCE_MISSING — 현장 조회 제한. 신규 통과 근거 없음.",
+    "RETURN_TO": "기존 191 MCP 이벤트 구독 및 완료 이벤트 자동 복귀 실증.",
+    "STOP_DOING": "구독 없는 지연 시험, 무관한 언어·엔진 개선, 반복 구현, 인증·격리 완화.",
+    "NEW_BRANCH_RISK": "SDK 업그레이드 또는 음성·전화 기능 개발은 현재 blocker의 해결 증거가 아니다. 새 기술은 비교 후보만 기록.",
+    "TODAY_ONE_JOB": "기존 이벤트 인증 수정 후보의 실제 서비스 진입점 grant 검증 연결에 대한 통합 회귀 증거 1건 확보."
+  },
+  "evidence": {
+    "scope": "2026-12-20 00:07~2026-12-21 00:07 KST 중심 공식 릴리스 및 문서 표본; 12월 18~19일 미보고 기능 포함. 전수 조사 아님.",
+    "field_access": "BLOCKED (191) / PASS (GitHub 기록 조회)",
+    "direct_today": {
+      "runtime_ready": null,
+      "authenticated": null,
+      "tool_count": null,
+      "server_lookup": "interactive user input required",
+      "event_source_discovery": "404 action not found; not a server events/list result",
+      "fresh_tests": false,
+      "gpt191_recent_commit": "029249e55b1f631b4f1981cbd227929892eb9a80",
+      "commit_proves_deployment": false,
+      "previous_archive_blob_sha": "10228f04b80531041ae546d3b97ed448ace822d8"
+    },
+    "external_note": "Pipecat 1.19.0 (12월 18일) 통화 중 상담원 연결·녹음 저장 기능 확인; 별도 전화 업무 후보이며 현 blocker와 무관. Wakeword 2.2.0, LangGraph 1.3.5, HA 2026.12 및 Leon 릴리스, OpenAI 변경 기록 비교. MCP 블로그 본문 조회 불가; 공식 이벤트 문서는 웹훅 전달만 지원하고 폴링/스트리밍 미지원. 기존 보고된 사항은 반복하지 않음.",
+    "missing": [
+      "191 실제 최신 grant 연결 회귀 로그",
+      "실제 offline_access 승인 및 구독",
+      "완료 이벤트 전달과 무입력 복귀",
+      "Bash 최신 시험"
+    ],
+    "changes_to_191": "NONE",
+    "privacy": "비공개 소스/로그 원문, 개인 정보, 내부 주소 및 인증정보 제외"
+  },
+  "sources": [
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://blog.modelcontextprotocol.io/posts/",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-20.json"
+  ]
+}
