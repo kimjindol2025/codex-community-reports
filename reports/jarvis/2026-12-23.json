@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-23",
+  "classification": "EXTERNAL_UPDATE / FIELD_ACCESS_BLOCKED / EVIDENCE_MISSING",
+  "external_radar": [
+    {
+      "date": "2026-12-21",
+      "project": "OpenAI Agents SDK",
+      "version": "0.29.0",
+      "source": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+      "commit": "853434b",
+      "summary": "선택적 A2A 실행기 및 비스트리밍 Runner 협력적 취소 지원, A2A 입력 검증 강화.",
+      "value": "서버 에이전트 업무 위임 및 취소 상태 관리 설계에 참고.",
+      "application": "JARVIS 내부 Worker/에이전트 관리 계층.",
+      "risk": "ChatGPT MCP Events 웹훅·구독 또는 무입력 복귀의 대체 수단이 아님. 기존 구현 교체 및 운영 도입은 보류."
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "BIGWASH JARVIS가 서버 작업 완료 후 사용자 재입력 없이 결과 검수와 후속 업무로 복귀한다. 사용자 지시 및 전일 원격 기록과 일치.",
+    "CURRENT_WORK": "기존 이벤트 인증 후보의 서비스 진입점 통합 검증. 오늘은 현장 접근 차단으로 신규 검증하지 못함.",
+    "BLOCKER": "전일 보고서의 마지막 확인 사항은 grant 검증 연결 누락. 오늘 실제 수정 여부 및 구독 상태는 EVIDENCE_MISSING.",
+    "WHY_WE_CAME_HERE": "수동 상태 조회를 제거하고 완료 이벤트에 따른 복귀를 보장하기 위함.",
+    "YESTERDAY_RESULT": "12월 22일 원격 MD/JSON 기록상 읽기 접근 복구, 기존 격리 회귀 5/5 PASS 재조회, 서비스 연결 누락 보고. 신규 실행은 없었음.",
+    "PASS_GATE": "UNVERIFIED — 현재 서비스 통합과 실제 구독·콜백·무입력 복귀 증거 없음. 전일 하위 시험 기록을 오늘의 PASS로 승격하지 않음.",
+    "PASS_EVIDENCE": "오늘 원격 전일 MD/JSON 재조회 성공. 전일 JSON blob cb061aa2388f7031e9195e084ce90ee097bc9e35. 원본 실행 로그 직접 조회는 인증 입력 필요로 차단.",
+    "CURRENT_STATUS": "EVIDENCE_MISSING / FIELD_ACCESS_BLOCKED. 실제 구현의 변경 여부 확인 불가.",
+    "RETURN_TO": "기존 MCP 이벤트 구독 및 완료 이벤트에 의한 업무 복귀 실증.",
+    "STOP_DOING": "신규 인증 엔진 개발, 구독 없는 반복 시험, 본래 blocker와 무관한 언어·음성 엔진 확장.",
+    "NEW_BRANCH_RISK": "A2A 또는 새 런타임 도입은 현재 ChatGPT 이벤트 통합의 완료를 입증하지 않는다. 별도 참고로 유지.",
+    "TODAY_ONE_JOB": "기존 이벤트 인증 후보의 서비스 진입점 통합 회귀 증거 1건을 확보한다."
+  },
+  "evidence": {
+    "scope": "2026-12-22 00:07~2026-12-23 00:07 KST 중심의 공식 릴리스/문서 표본 및 전일 기록 비교. 전일 조사 시점과의 차이 때문에 12월 21일 공개분도 포함.",
+    "field_access": "BLOCKED — 191 상태 조회에 사용자 인증 입력 필요. GitHub 읽기 성공.",
+    "direct_today": {
+      "previous_md_blob": "07fc016b60863881154d8d8f918d030e23a4ccb2",
+      "previous_json_blob": "cb061aa2388f7031e9195e084ce90ee097bc9e35",
+      "prior_report_read": true,
+      "server_status_verified": false,
+      "fresh_test_execution": false,
+      "subscription_verified": false,
+      "automatic_resume_verified": false
+    },
+    "missing": [
+      "191 현재 연결/소스 상태",
+      "신규 서비스 통합 회귀 실행",
+      "실제 이벤트 구독·콜백·무입력 복귀",
+      "Bash 최신 실행 증거"
+    ],
+    "external_note": "Leon 2.0 pre-alpha 39 (12월 22일) 시작 진행 표시와 공급자 선연결 개선은 현재 blocker와 무관하여 적용 보류. LiveKit Agents, Wakeword, Pipecat, LangGraph, Home Assistant의 확인된 최신 릴리스는 이전 날짜. OpenAI API 변경 기록 및 MCP 공식 블로그 검색 확인; MCP 블로그 /posts/ 본문은 읽을 수 없었으나 홈 색인 확인. MCP Events 공식 문서는 웹훅을 지원하며 폴링/스트리밍 미지원. 전수 보안 감사 아님.",
+    "changes_to_191": "NONE; 상태 조회 시도만",
+    "privacy": "비공개 코드, 절대 경로, 내부 주소, 인증정보, 개인식별정보 제외."
+  },
+  "sources": [
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/leon-ai/leon/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://blog.modelcontextprotocol.io/",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-22.json"
+  ]
+}
