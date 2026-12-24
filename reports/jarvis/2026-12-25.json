@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-25",
+  "classification": "EXTERNAL_UPDATE / FIELD_ACCESS_BLOCKED / EVIDENCE_MISSING",
+  "external_radar": [
+    {
+      "project": "OpenAI Agents SDK",
+      "version": "0.30.0",
+      "date": "2026-12-24 UTC (12-24 KST)",
+      "commit": "46167fb",
+      "summary": "위임 대기 상태의 재개 시 추가 입력 처리, 기존 RunState 체크포인트 복원 및 세션 기록 압축 오류 개선.",
+      "value": "장기 업무 중단 이후 재개와 기록 일관성 개선에 참고.",
+      "application": "Agent Memory/Workspace 및 위임 작업 재개 계층",
+      "risk": "MCP 의존성이 1.30.0에서 2.3.0으로 변경됨. 현행 설치 여부 및 호환성 미검증. 별도 회귀 없이 운영 업그레이드하지 않음. ChatGPT MCP 웹훅 자동 복귀와 별개.",
+      "source": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "서버 업무 완료 후 사용자 입력 없이 JARVIS가 후속 업무에 복귀한다. 기존 사용자 지시와 전일 원격 보고서에 일치.",
+    "CURRENT_WORK": "기존 이벤트 인증 후보의 서비스 진입점 통합 검증.",
+    "BLOCKER": "전일 보고서의 마지막 확인 기준 grant 검증기 연결 누락. 오늘 실제 수정 여부, Bash 및 구독 상태는 EVIDENCE_MISSING.",
+    "WHY_WE_CAME_HERE": "수동 상태 조회를 제거하고 완료 이벤트 기반 복귀를 실증하기 위해.",
+    "YESTERDAY_RESULT": "12월 24일 원격 보고서 재조회: 현장 접근 차단, 통합 회귀 신규 실행 없음, 기존 5/5 기록은 과거 증거.",
+    "PASS_GATE": "UNVERIFIED — 현재 서비스 진입점 통합 회귀 및 실제 구독·웹훅·무입력 복귀 증거 없음.",
+    "PASS_EVIDENCE": "전일 원격 MD/JSON 직접 조회; JSON blob 439c9a7afc754f1f64c1d5b0b169d0ee1f39f162. 관련 저장소 5곳의 최근 커밋 조회에서 최근 24시간 새 커밋 없음. 서버 실행 증거가 아님.",
+    "CURRENT_STATUS": "FIELD_ACCESS_BLOCKED / EVIDENCE_MISSING — 서버 상태 조회에 사용자 입력 필요.",
+    "RETURN_TO": "기존 MCP 이벤트 구독 경로의 통합 검증 및 완료 이벤트 기반 자동 복귀.",
+    "STOP_DOING": "신규 인증 엔진, 언어 확장, SDK 전체 교체 및 구독 없는 반복 실행.",
+    "NEW_BRANCH_RISK": "에이전트 SDK의 새 재개 기능은 ChatGPT 웹훅 자동 복귀 자체를 보장하지 않음.",
+    "TODAY_ONE_JOB": "기존 서비스 진입점의 grant 검증 연결 통합 회귀 증거 1건을 확보한다."
+  },
+  "evidence": {
+    "scope": "2026-12-24 00:07~2026-12-25 00:07 KST 중심 공개 문서 표본 및 최근 커밋 조회.",
+    "field_access": "BLOCKED — 서버 상태 조회에 사용자 입력 필요. 현장 소스 및 테스트 접근 못함.",
+    "prior_md_blob": "5858e073374537c48c3f96ec337aa7d8f9925e59",
+    "prior_json_blob": "439c9a7afc754f1f64c1d5b0b169d0ee1f39f162",
+    "related_repositories_checked": 5,
+    "new_related_commit_evidence": false,
+    "fresh_test_execution": false,
+    "subscription_verified": false,
+    "automatic_resume_verified": false,
+    "checked_no_additional_alert": "Leon pre-alpha 39, Home Assistant 블로그(12월 23일), LiveKit Agents 1.9.7, Wakeword 2.2.0, Pipecat 1.19.0, LangGraph 1.3.6, MCP TypeScript 2.6.0, Python 2.4.1, MCP 블로그 및 양 SDK 보안 공지 확인. OpenAI API 변경 기록에 12월 24일 명시 항목 미발견. 기존 보고와 중복되는 변경 및 직접 적용 근거가 부족한 항목은 제외. 공개 표본이며 전수 감사 아님.",
+    "missing": [
+      "현재 서버 소스·인증 상태",
+      "Bash 복구",
+      "서비스 진입점 통합 회귀 신규 증거",
+      "실제 구독·웹훅·자동 복귀"
+    ],
+    "changes_to_191": "NONE — 상태 조회 시도만.",
+    "privacy": "비공개 저장소 식별정보·로그·코드 및 인증정보 제외."
+  },
+  "sources": [
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/typescript-sdk/releases",
+    "https://github.com/modelcontextprotocol/python-sdk/releases",
+    "https://blog.modelcontextprotocol.io/",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/modelcontextprotocol/python-sdk/security/advisories",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-24.json"
+  ]
+}
