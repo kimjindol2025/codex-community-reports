@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-26",
+  "classification": "EXTERNAL_UPDATE / PARTIAL_ACCESS / EVIDENCE_MISSING",
+  "external_radar": [
+    {
+      "project": "Leon",
+      "version": "2.0 Pre-Alpha 40",
+      "date": "2026-12-25",
+      "commit": "38983e4",
+      "summary": "최근 대화와 관심사 기반 시작 제안, 선택한 대화 구간의 추적·시간·사용량 로그 내보내기, 반복 컴퓨터 조작 중단 조건 추가.",
+      "value": "JARVIS의 작업 복귀 후보 제안 및 검증 증거 수집/무한 반복 방지 설계에 참고.",
+      "application": "Agent Memory/Workspace, 감독 계층.",
+      "risk": "사전 알파; 자동 이벤트 복귀와 다름. 로그에 민감정보 포함 가능성이 있어 공개 저장 전 비식별화 필요. Windows 설치 파일 미서명. 운영 도입 보류.",
+      "source": "https://github.com/leon-ai/leon/releases/tag/v2.0.0-alpha.0.40"
+    }
+  ],
+  "fields": {
+    "PARENT_GOAL": "서버 작업 완료 이후 사용자 입력 없는 JARVIS 후속 업무 복귀(이전 사용자 지시 및 전일 원격 보고서와 일치).",
+    "CURRENT_WORK": "기존 이벤트 인증 후보의 서비스 진입점 통합 검증.",
+    "BLOCKER": "마지막 확인 기준 grant 검증기 연결 누락; 오늘 후보 작업공간 조회가 두 차례 시간 초과되어 수정 여부 EVIDENCE_MISSING.",
+    "WHY_WE_CAME_HERE": "수동 상태 조회를 없애고 완료 이벤트 기반 자동 복귀를 실증하기 위해.",
+    "YESTERDAY_RESULT": "12월 25일 원격 JSON 재조회: 현장 접근 차단, 통합 회귀 미검증.",
+    "PASS_GATE": "UNVERIFIED — 서비스 진입점 통합 회귀 및 실제 구독/웹훅/무입력 복귀 증거 없음.",
+    "PASS_EVIDENCE": "2026-12-26 00:08:48 KST 직접 상태 응답: authenticated=true, ready=true, 도구 46개, 시작/디스크 지문 일치. 이는 상태 확인 증거이며 실행·로드된 소스·이벤트 성공 증거가 아님. 작업목록 2회 시간 초과. 관련 저장소 5곳 최근 커밋 확인, 직전 24시간 신규 커밋 증거 없음.",
+    "CURRENT_STATUS": "PARTIAL_ACCESS / EVIDENCE_MISSING — 인증 상태 조회 복구, 후보 작업공간 접근 불가.",
+    "RETURN_TO": "기존 MCP 이벤트 구독 경로의 통합 검증 및 완료 이벤트 기반 복귀.",
+    "STOP_DOING": "신규 인증 엔진·언어 확장·SDK 전체 교체 및 구독 확인 없는 반복 실행.",
+    "NEW_BRANCH_RISK": "Leon 대화 시작 제안 및 추적 로그는 참고만 하고 자동 복귀 blocker 해결과 혼동하지 않음. FreeLang/DB 등 별개 작업이 이 blocker를 해결한다는 증거 없음.",
+    "TODAY_ONE_JOB": "기존 서비스 진입점의 grant 검증 연결 통합 회귀 증거 1건 확보."
+  },
+  "evidence": {
+    "scope": "2026-12-25 00:07~2026-12-26 00:07 KST 중심 공식 릴리스/문서 공개 표본 및 이후 당일 읽기 전용 상태 조회.",
+    "field_access": "PARTIAL — 상태 조회 성공, 작업목록 두 차례 시간 초과.",
+    "status_checked_at": "2026-12-25T15:08:48.745Z",
+    "authenticated": true,
+    "ready": true,
+    "advertised_tool_count": 46,
+    "event_auth_check_advertised": false,
+    "startup_disk_fingerprint_match": true,
+    "loaded_source_verified": false,
+    "prior_json_blob": "99e5c17736a72c2591890df460cb5cab6a63f29c",
+    "related_repositories_checked": 5,
+    "new_related_commit_evidence": false,
+    "fresh_test_execution": false,
+    "subscription_verified": false,
+    "automatic_resume_verified": false,
+    "checked_no_additional_alert": "Home Assistant 12월 23일 블로그, LiveKit Agents 1.9.7, Wakeword 2.2.0, OpenAI Agents 0.30.0, Pipecat 1.19.0, LangGraph 1.3.6, MCP TS 2.6.0/Python 2.4.1 및 공식 블로그·보안 공지와 API 변경 기록을 재조회. 신규 중요 항목은 Leon만 확인. 전수 감사 아님.",
+    "missing": [
+      "현재 후보 소스·통합 회귀 결과",
+      "Bash 복구",
+      "실제 구독·웹훅·자동 복귀"
+    ],
+    "changes_to_191": "NONE — 상태 및 작업목록 읽기 시도만.",
+    "privacy": "비공개 저장소 식별정보·커밋 상세·내부 경로·인증정보·로그 원문 제외."
+  },
+  "sources": [
+    "https://github.com/leon-ai/leon/releases/tag/v2.0.0-alpha.0.40",
+    "https://www.home-assistant.io/blog/",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/typescript-sdk/releases",
+    "https://github.com/modelcontextprotocol/python-sdk/releases",
+    "https://blog.modelcontextprotocol.io/",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/modelcontextprotocol/python-sdk/security/advisories",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-25.json"
+  ]
+}
