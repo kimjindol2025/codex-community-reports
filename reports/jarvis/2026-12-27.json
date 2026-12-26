@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-27",
+  "classification": "NO_CHANGE / EVIDENCE_MISSING",
+  "external_radar": [],
+  "fields": {
+    "PARENT_GOAL": "서버 업무 완료 후 사용자 입력 없는 JARVIS 후속 업무 복귀. 기존 사용자 지시 및 전일 원격 기록과 일치; 목표 변경 근거 없음.",
+    "CURRENT_WORK": "기존 이벤트 인증 후보의 서비스 진입점 통합 검증.",
+    "BLOCKER": "마지막 확인 기준 grant 검증기 연결 누락. 현재 수정 여부 EVIDENCE_MISSING; 이번 상태 조회는 사용자 인증 입력 요구로 차단.",
+    "WHY_WE_CAME_HERE": "수동 결과 조회를 제거하고 완료 이벤트 기반 자동 복귀를 실증하기 위해.",
+    "YESTERDAY_RESULT": "12월 26일 원격 MD/JSON 재조회: 인증/준비 상태와 도구 46개 확인 기록, 후보 작업공간 조회 두 차례 시간 초과. 신규 통합 회귀 미검증.",
+    "PASS_GATE": "UNVERIFIED — 신규 통합 회귀, 실제 구독, 웹훅 수신 및 사용자 입력 없는 자동 복귀의 검증 가능한 증거 없음.",
+    "PASS_EVIDENCE": "전일 원격 MD/JSON 내용 및 blob 확인. 관련 저장소 5곳 최신 커밋 상세 재조회(최신 일자 2026-12-16~2025-12-31); 직전 24시간 신규 커밋 증거 없음. 오늘 현장 실행 증거 없음.",
+    "CURRENT_STATUS": "NO_CHANGE / EVIDENCE_MISSING — 개발 복귀 신호 없음. 현장 상태 조회 인증 입력 요구로 차단(전일 PARTIAL_ACCESS 대비 접근 저하).",
+    "RETURN_TO": "기존 MCP 이벤트 구독 경로의 통합 검증 및 완료 이벤트 기반 복귀.",
+    "STOP_DOING": "신규 인증 엔진, SDK 전체 교체, blocker와 무관한 언어/DB 확장 후보. 승인 없는 운영 변경 및 구독 확인 없는 반복 실행 금지.",
+    "NEW_BRANCH_RISK": "FreeLang/FX/AFJ/AFL-DB/AI OS/Agent Memory/Workspace/Codex/Grok/Jev 별도 작업이 본 blocker를 해소했다는 신규 증거 없음. 관련성 미검증.",
+    "TODAY_ONE_JOB": "기존 서비스 진입점의 grant 검증 연결 통합 회귀 증거 1건 확보."
+  },
+  "evidence": {
+    "scope": "2026-12-26 00:07 ~ 2026-12-27 00:07 KST 중심 공개 공식 자료 표본 및 실행 중 읽기 전용 조회.",
+    "external_checked": "Leon pre-alpha 40, Home Assistant 2026.12.3 및 12월 23일 블로그, LiveKit Agents 1.9.7/Wakeword 2.2.0, OpenAI Agents 0.30.0/API 변경 기록(최신 날짜 12월 21일), Pipecat 1.19.0, LangGraph 1.3.6, MCP TS 2.6.0/Python 2.4.1 및 MCP 블로그·두 SDK 보안 공지·ChatGPT Events 문서. 전일 대비 신규 중요 변화 미확인. 전수 감사 아님.",
+    "field_access": "BLOCKED — 상태 조회 도구가 사용자 입력을 요구하여 비대화형 실행에서 중단. 인증 만료 자체는 단정하지 않음.",
+    "prior_md_blob": "f7af5ed2175c3eb7a540b23ef33b2fcada0fc0bb",
+    "prior_json_blob": "8f61e7b0cc7c97f9b87de450bccda4536adf45f7",
+    "prior_report_commit": "8da330117112d79309dbf7da7d1bec9b8601e031",
+    "related_repositories_checked": 5,
+    "latest_commit_dates_utc": [
+      "2026-11-22",
+      "2026-08-24",
+      "2025-12-31",
+      "2026-10-11",
+      "2026-12-16"
+    ],
+    "new_related_commit_evidence": false,
+    "authenticated": null,
+    "ready": null,
+    "fresh_test_execution": false,
+    "subscription_verified": false,
+    "automatic_resume_verified": false,
+    "missing": [
+      "현재 후보 소스 및 통합 회귀 결과",
+      "Bash 복구",
+      "실제 구독·웹훅·자동 복귀"
+    ],
+    "changes_to_191": "NONE — 상태 조회 시도만.",
+    "privacy": "비공개 저장소 이름/커밋 상세/로그 원문 및 내부 정보 제외."
+  },
+  "sources": [
+    "https://github.com/leon-ai/leon/releases",
+    "https://www.home-assistant.io/blog/",
+    "https://www.home-assistant.io/changelogs/core-2026.12",
+    "https://github.com/livekit/agents/releases",
+    "https://github.com/livekit/livekit-wakeword/releases",
+    "https://github.com/openai/openai-agents-python/releases",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://github.com/pipecat-ai/pipecat/releases",
+    "https://github.com/langchain-ai/langgraph/releases",
+    "https://github.com/modelcontextprotocol/typescript-sdk/releases",
+    "https://github.com/modelcontextprotocol/python-sdk/releases",
+    "https://blog.modelcontextprotocol.io/",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories",
+    "https://github.com/modelcontextprotocol/python-sdk/security/advisories",
+    "https://developers.openai.com/plugins/build/mcp-events",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-26.md",
+    "https://github.com/kimjindol2025/codex-community-reports/blob/main/reports/jarvis/2026-12-26.json"
+  ]
+}
